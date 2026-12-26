@@ -1,21 +1,15 @@
-# MVC 0.4.0-B — Isolated browser simulator lab (private development)
+# MVC 0.4.0-B.1 — Isolated browser simulator lab (private development)
 
-This is a separate test extension, **not** an upgrade or replacement for MVC 0.3.0 Stable. No MVE modification is required. It does not use AccountStorage, read a campaign save, call MVE, or execute player choices. Every action is part of a fixed synthetic test scenario. Nothing in the test can be committed to a campaign.
+Loading/packaging hotfix for B. The creator's iOS TauriTavern reported "Importing a module script failed" when attempting to load B. This is a generic startup error; exact cause is unconfirmed. B.1 makes the entry module self-contained and removes all nested runtime imports. It does not change the simulator, fixtures or gameplay rules.
 
-## Install and test
-1. Keep MVC 0.3.0 and MVE installed exactly as they are.
-2. Extract this archive to a new extension folder (e.g. MVC-Battle-Lab). The manifest.json, index.js and dist folder must be at the extension root. For TauriTavern, use the same private extension repository installation method used for MVC, but a **separate** repository/folder. Do not replace your Stable MVC extension. No npm or server is required on your phone.
-3. Reload SillyTavern or fully close/reopen TauriTavern. Open Extensions and find **MVC 0.4.0-B — Isolated battle lab**.
-4. Tap **Run isolated simulator test**. Keep the app in the foreground; each Worker has a 45-second timeout. Ten checks should report PASS. Expand Test details for the exact results and times.
-5. Tap **Export battle lab report (JSON)** and send the small report; a screenshot of the PASS or FAIL status is helpful too. If an error occurs, send the actual error and report rather than repeatedly reinstalling.
-6. Tap Run again and optionally Cancel, then run to completion again. Foreground cancellation or a full app close must not change gameplay state. The report lives only in memory, so export first. Remove the separate lab when done.
+## Installation
+Replace ONLY the separate Battle Lab installation. Keep MVC 0.3.0 Stable and MVE installed unchanged. Extract the archive and place all files together at the extension/repository root, specifically manifest.json, index.js, battle-worker.js, and the included attribution. No dist folder or npm install is needed on mobile. If using a private repository, ensure it actually contains the three runtime files beside one another; replace old versions and update/reinstall the lab. Do not put them inside an extra wrapper directory. Restart the host and open the extension panel. The title should read **MVC 0.4.0-B.1 — Isolated battle lab**.
 
-What the lab compares:
-- Fixed 7th-generation Litten vs Popplio singles fixture with no passive slots assigned, preexisting HP loss, remaining move PP and one preexisting burn. Exact normalized private engine state after each turn is compared with the separately generated upstream Node reference.
-- Stock Vikavolt stats, approved MVE stat override, synthetic alternate stat binding, and a fresh stock worker after the overrides.
-- Synthetic ability callback and synthetic move execution. These are **not** approved campaign mechanics or comprehensive passive dispatch.
-- Strict rejection of unsupported message and an illegal simulator choice.
+1. Tap Run isolated simulator test. The panel first checks that the local simulator file exists, matches the expected length and (where Web Crypto is available) SHA-256.
+2. When the simulator starts, it verifies a B.1 handshake before issuing a fixed test case. If the host rejects a direct Worker at startup and the SHA-256 verified, it may use a standard Blob Worker with the same verified local bytes, subject to the host's permission/CSP. No permissions or security settings are changed. No simulation operation is retried after its execution starts.
+3. Expect PASS — 10 checks. If it fails, expand Test details and export the JSON report; the loader section records transport, file status, integrity and errors.
+4. If the EXTENSION still fails to load before the panel appears, check the repository's root filenames, version, and installation method. Send a screenshot of root files and the extension error.
 
-The test uses @pkmn/sim 0.11.3 with a fixed upstream pokemon-showdown 0.11.11 comparison. The prior Windows Foundation dependency's version is pending confirmation. The browser build is local, bundled for Safari 16 and Chromium 105 or later syntax targets; that is not a guarantee of host compatibility. Actual iOS resource use, CSP/file access, suspend/resume, and desktop SillyTavern verification remain separate gates. A test-only status injection uses pinned internal simulator methods, not a production status implementation. No claim of full Gen VII coverage, custom move/passive coverage or real save execution.
+No campaign saves, MVE packs, chat or account storage are accessed. The sole test data are fixed isolated fixtures. Tests remain local; no external battle service or network calls. No PC is required for the prebuilt lab.
 
-See THIRD-PARTY-NOTICES.txt for included MIT notices. Pokémon Showdown and the pkmn project retain their attribution. Private development only; no public redistribution has been authorized.
+Pinned browser simulator: @pkmn/sim 0.11.3; upstream reference: pokemon-showdown 0.11.11. The prior Windows Foundation version remains unconfirmed. Actual iOS and Windows host testing remains pending. Synthetic callbacks are not implementations of full Mega-Verse mechanics. Preserve included THIRD-PARTY-NOTICES.txt; private developmental use only.
