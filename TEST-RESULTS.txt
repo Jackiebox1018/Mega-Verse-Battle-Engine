@@ -1,14 +1,12 @@
-MVC 0.4.0-C local verification — 2026-12-26
-Frozen 0.3.0 inherited: 136/136 PASS (7 Foundation + 129 state/integration).
-Inherited B.1 Node grouped tests: 4/4 PASS.
-C Node grouped tests: 9/9 PASS (including exact full normalized victory and defeat traces vs pokemon-showdown@0.11.11, forced/voluntary switch, identity mapping, Protect, stale/replay/invalid/foreign choices, cancel/query, endpoint concurrency and schema, fingerprint/projection restrictions).
-C Chromium actual Worker + mobile viewport: guided 5 explicit choices, exact terminal HP/PP, stale probe (rejection and unchanged view), rejection of programmatic click, report JSON export, fresh session and voluntary switch, cancellation, reload, no external requests or host storage access PASS.
-C Chromium loader scenarios: missing worker fails visibly, same-size corrupt asset checksum fails, simulated direct-Worker construction rejection uses verified Blob worker and accepts lead, simulated rejection of both transports fails safely — 4/4 PASS.
-Seed [1,2,3,4]; player slot 1 and slot 2 Litten, opponent Popplio.
-Guided trace: start 1/120 HP & 120/120 HP vs 65/125 HP (brn). Lead slot 1; Scratch -> slot 1 faint / 27 Scratch PP and opponent 39 HP; forced switch to slot 2; Scratch -> player slot 2 10 HP/opponent 13 HP; Scratch -> opponent 0 HP, player wins on turn 3. Terminal slot 1 0 HP/27 Scratch PP, slot 2 10 HP/26 Scratch PP, opponent 0 HP/34 Water Gun PP. Terminal committed:false.
-Separate defeat trace matches upstream: player both fainted; opponent 5 HP.
-Pin: @pkmn/sim@0.11.3; upstream pokemon-showdown@0.11.11.
-Frozen snapshot/refs: 490c1c1e37f8fc386c48594e719ec68ca1e777b867efa9a29c5a6bc185bdaabc
-Capability manifest: fa4939039b01edba8a2105f58268f5205b44cf87800f1c8c8951315950e4e2c0
-Worker bytes: 6,610,486; SHA-256 d66cdecc6c710242ecd7b4a9af5633b9757922fbbe958e70d2bdc2b150e1a064
-No live saves accessed; no campaign commits. Actual C iOS and Windows host tests pending. B.1 actual iOS 10/10 previously confirmed by creator report; C local Chromium evidence only.
+MVC 0.4.0-D local verification — December 26, 2026
+136/136 inherited legacy regression checks PASS (7 Foundation +129 state/panel), run against a fresh copy of stable 0.3.0 with D's persistence fork.
+4/4 inherited B.1 simulator test groups PASS.
+20/20 D suite groups PASS: 9 retained C controller/engine parity suites, 10 transaction suites, 1 simulated panel + actual Worker-thread suite.
+Exact controller outcomes match pinned upstream (victory and defeat).
+Transaction: lease acquisition and five acknowledged player choices, precommit revision 0 preserved; atomic terminal revision 1 with matching HP/PP, backup, receipt and lease released; duplicate rejected; independent timeline, PC, trainer, inventory, progression and chat preserved; restart verification, revision 2 recovery, explicit interrupted discard at unchanged revision; locked commands, stale pre-approved migration preview, forged state, invalid binding, unsupported held item, unsupported DTO, unauthorized commit, concurrent acquisition, rejected write and lost acknowledgement; other timelines can transact independently.
+Simulated panel: actual bundled main entry plus Worker code in separate Node thread, mock DOM, mock AccountStorage and Web Locks; guided scenario, stale probe, trusted-click gate, commit/reload/recover/interrupted discard and namespace isolation PASS. Not actual browser-host execution.
+Actual D Chromium launcher unavailable (wrapper exists but underlying executable missing); browser-smoke script included but not verified. Actual iOS and Windows D testing pending.
+C actual host iOS verification completed per user-supplied report/screenshot; irrelevant to D persistence until actual D test.
+No actual campaign saves or installed MVE data touched.
+0aabf69ef16f8742e295ae072dfe560d7e91cec67e42b2863b13cfd92202fabc  extension/battle-worker.js
+bdbee568d19fafa31341bd791023e52cea480288e28cbd2f7617cd819f7093eb  extension/index.js
