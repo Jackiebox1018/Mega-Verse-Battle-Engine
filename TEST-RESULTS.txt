@@ -1,8 +1,14 @@
-MVC 0.4.0-B.1 — 2026-12-26
-New loading hotfix. Actual iOS B failure reported by creator before test panel: "Importing a module script failed". Root cause remains unconfirmed.
-B.1 Node parity/isolation: 4/4 PASS.
-B.1 actual headless Chromium browser: 10/10 in-app checks PASS (3603 ms); JSON export, cancellation, fresh run, reload, no campaign API/storage or external requests PASS.
-Loader test scenarios: missing asset (expected visible HTTP 404 failure) PASS, same-size tampered asset (expected SHA-256 failure) PASS, simulated direct Worker construction rejection (verified Blob Worker reruns all 10 checks successfully) PASS, simulated both transports rejected (expected safe failure) PASS. All scenarios mount panel without eager Worker requests.
-Actual browser served only index.js and battle-worker.js at root (plus mock host page).
-Original B 136 inherited checks previously passed; frozen archives and state core not touched in B.1. Not rerun for loading-only hotfix.
-Actual iOS TauriTavern and desktop Windows SillyTavern B.1 still pending.
+MVC 0.4.0-C local verification — 2026-12-26
+Frozen 0.3.0 inherited: 136/136 PASS (7 Foundation + 129 state/integration).
+Inherited B.1 Node grouped tests: 4/4 PASS.
+C Node grouped tests: 9/9 PASS (including exact full normalized victory and defeat traces vs pokemon-showdown@0.11.11, forced/voluntary switch, identity mapping, Protect, stale/replay/invalid/foreign choices, cancel/query, endpoint concurrency and schema, fingerprint/projection restrictions).
+C Chromium actual Worker + mobile viewport: guided 5 explicit choices, exact terminal HP/PP, stale probe (rejection and unchanged view), rejection of programmatic click, report JSON export, fresh session and voluntary switch, cancellation, reload, no external requests or host storage access PASS.
+C Chromium loader scenarios: missing worker fails visibly, same-size corrupt asset checksum fails, simulated direct-Worker construction rejection uses verified Blob worker and accepts lead, simulated rejection of both transports fails safely — 4/4 PASS.
+Seed [1,2,3,4]; player slot 1 and slot 2 Litten, opponent Popplio.
+Guided trace: start 1/120 HP & 120/120 HP vs 65/125 HP (brn). Lead slot 1; Scratch -> slot 1 faint / 27 Scratch PP and opponent 39 HP; forced switch to slot 2; Scratch -> player slot 2 10 HP/opponent 13 HP; Scratch -> opponent 0 HP, player wins on turn 3. Terminal slot 1 0 HP/27 Scratch PP, slot 2 10 HP/26 Scratch PP, opponent 0 HP/34 Water Gun PP. Terminal committed:false.
+Separate defeat trace matches upstream: player both fainted; opponent 5 HP.
+Pin: @pkmn/sim@0.11.3; upstream pokemon-showdown@0.11.11.
+Frozen snapshot/refs: 490c1c1e37f8fc386c48594e719ec68ca1e777b867efa9a29c5a6bc185bdaabc
+Capability manifest: fa4939039b01edba8a2105f58268f5205b44cf87800f1c8c8951315950e4e2c0
+Worker bytes: 6,610,486; SHA-256 d66cdecc6c710242ecd7b4a9af5633b9757922fbbe958e70d2bdc2b150e1a064
+No live saves accessed; no campaign commits. Actual C iOS and Windows host tests pending. B.1 actual iOS 10/10 previously confirmed by creator report; C local Chromium evidence only.

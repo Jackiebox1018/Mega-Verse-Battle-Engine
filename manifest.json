@@ -1,9 +1,9 @@
 {
-  "display_name": "Mega-Verse Companion \u2014 Battle Lab 0.4.0-B.1",
-  "version": "0.4.0-b.1",
-  "author": "Mega-Verse Project",
-  "loading_order": 71,
-  "js": "index.js",
-  "requires": [],
-  "auto_update": false
+ "display_name":"Mega-Verse Companion — Battle Controller 0.4.0-C",
+ "version":"0.4.0-c",
+ "author":"Mega-Verse Project",
+ "loading_order":71,
+ "js":"index.js",
+ "requires":[],
+ "auto_update":false
 }
