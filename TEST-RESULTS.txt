@@ -1,0 +1,17 @@
+MVC 0.4.0-B — local test record, 2026-12-26
+
+Inherited 0.3.0 frozen regressions: 136/136 PASS (7 Foundation + 129 state/integration).
+New Node test groups: 4/4 PASS (exact upstream trace, parallel isolation and fresh baseline, synthetic ability/move, request rejection).
+Actual headless Chromium using mobile viewport: 10/10 in-app lab checks PASS; JSON download matched report; cancellation, subsequent fresh run, reload, no external requests and no host storage access PASS.
+Browser first run: 3547 ms observed on test machine. Worker bundle: 6,593,416 bytes uncompressed. No device-memory measurement.
+Node reference: pokemon-showdown@0.11.11; browser engine @pkmn/sim@0.11.3.
+Frozen MVC 0.3.0 binding: 490c1c1e37f8fc386c48594e719ec68ca1e777b867efa9a29c5a6bc185bdaabc.
+Seed [1,2,3,4]. Litten vs Popplio, two turns, Popplio wins.
+Litten 111/120 -> 0/120 HP, Scratch PP 28/35 -> 26/35.
+Popplio 114/125 -> 67/125 HP, Water Gun PP 36/40 -> 34/40; burn preserved and residual verified.
+Vikavolt stock base 77/70/90/145/75/43 vs MVE 80/90/100/125/95/110; actual level 50 stats 155/110/120/145/115/130.
+Synthetic callback hit once; synthetic move consumed PP (16 -> 15) and target HP changed 125 -> 84.
+No campaign, live MVE data, or AccountStorage involved in lab.
+
+Host tests PENDING: real TauriTavern on iOS; real Windows SillyTavern; exact earlier Foundation upstream version; WebView resource/performance/suspension constraints.
+Browser report is local automated evidence, not creator host evidence.
